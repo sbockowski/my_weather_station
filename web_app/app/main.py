@@ -37,7 +37,6 @@ def partial_measurements_view(
 ):
     statement = select(Measurement).order_by(Measurement.id.desc()).limit(1)
     latest_measurement = session.exec(statement).first()
-
     return templates.TemplateResponse(
         request=request,
         name="partials/table.html",
